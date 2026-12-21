@@ -1,0 +1,20 @@
+{
+  "coordinate_space": "local",
+  "font": {
+    "family": "Arial"
+  },
+  "annotations": [
+    {"type":"ellipse","center":{"x":738,"y":371},"width":34,"height":50,"size":5,"color":"#e6002b"},
+    {"type":"arrow","start":{"x":740,"y":468},"end":{"x":740,"y":404},"size":8,"color":"#e6002b"},
+    {"type":"bubble","center":{"x":556,"y":512},"size":36,"color":"#e6002b"},
+    {"type":"text","origin":{"x":604,"y":484},"size":28,"color":"#e6002b","spans":[{"text":"That is a 1, not an L","bold":true}]},
+    {"type":"highlighter","start":{"x":244,"y":992},"end":{"x":906,"y":992},"size":42,"color":"#ffe600","opacity_percent":45},
+    {"type":"bubble","center":{"x":1094,"y":992},"size":36,"color":"#e6002b"},
+    {"type":"text","origin":{"x":1138,"y":964},"size":28,"color":"#e6002b","spans":[{"text":"False urgency","bold":true}]},
+    {"type":"text","origin":{"x":1090,"y":1072},"size":28,"color":"#e6002b","spans":[{"text":"Don’t click!","bold":true}]},
+    {"type":"arrow","start":{"x":1076,"y":1106},"end":{"x":622,"y":1104},"size":8,"color":"#e6002b"},
+    {"type":"rectangle","left":4,"top":1734,"width":484,"height":62,"size":6,"color":"#e6002b"},
+    {"type":"bubble","center":{"x":548,"y":1748},"size":36,"color":"#e6002b"},
+    {"type":"text","origin":{"x":596,"y":1720},"size":28,"color":"#e6002b","spans":[{"text":"The link goes somewhere else","bold":true}]}
+  ]
+}

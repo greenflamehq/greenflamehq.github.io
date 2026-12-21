@@ -17,6 +17,13 @@ refreshes the version and direct installer/portable links from the newest
 published GitHub release (including pre-releases). The verified links in HTML
 remain available without JavaScript or if the API fails; refresh that fallback
 when updating the site. Run `node downloads.test.mjs` to check this behavior.
+The homepage slideshow shows five fictional screens annotated by a real greenflame
+build. `usecases/scenes.mjs` holds the screens and `usecases/<name>.json` the
+annotations. To regenerate `assets/usecases/*.png`, run
+`node usecases/build.mjs <path-to-greenflame.exe> [name ...]`; this needs Chrome
+(set `CHROME` if it is not in the default location). `slideshow.js` adds the
+controls and auto-advance; without it the slides still scroll and swipe. Run
+`node slideshow.test.mjs` after changing the slides.
 The approved brand accent is `#77ca00`. The Jost regular and
 bold fonts are self-hosted; their license is in `OFL-Jost.txt`.
 

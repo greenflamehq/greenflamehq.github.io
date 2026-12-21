@@ -1,0 +1,22 @@
+{
+  "coordinate_space": "local",
+  "font": {
+    "family": "Arial"
+  },
+  "annotations": [
+    {"type":"brush","points":[{"x":738,"y":236},{"x":738,"y":500},{"x":738,"y":896}],"size":12,"color":"#0a4dff"},
+    {"type":"line","start":{"x":738,"y":892},"end":{"x":747,"y":1236},"size":12,"color":"#0a4dff"},
+    {"type":"brush","points":[{"x":747,"y":1232},{"x":744,"y":1246},{"x":720,"y":1248},{"x":680,"y":1248}],"size":12,"color":"#0a4dff"},
+    {"type":"arrow","start":{"x":680,"y":1246},"end":{"x":676,"y":1322},"size":12,"color":"#0a4dff"},
+    {"type":"bubble","center":{"x":738,"y":370},"size":36,"color":"#0a4dff"},
+    {"type":"text","origin":{"x":784,"y":342},"size":28,"color":"#0a4dff","spans":[{"text":"Take the south exit","bold":true}]},
+    {"type":"bubble","center":{"x":742,"y":1050},"size":36,"color":"#0a4dff"},
+    {"type":"text","origin":{"x":790,"y":1022},"size":28,"color":"#0a4dff","spans":[{"text":"Cross the footbridge","bold":true}]},
+    {"type":"ellipse","center":{"x":604,"y":1352},"width":240,"height":88,"size":7,"color":"#0a4dff"},
+    {"type":"bubble","center":{"x":780,"y":1352},"size":36,"color":"#0a4dff"},
+    {"type":"text","origin":{"x":830,"y":1324},"size":28,"color":"#0a4dff","spans":[{"text":"Meet here at 7","bold":true}]},
+    {"type":"line","start":{"x":1118,"y":632},"end":{"x":1162,"y":676},"size":9,"color":"#e6002b"},
+    {"type":"line","start":{"x":1162,"y":632},"end":{"x":1118,"y":676},"size":9,"color":"#e6002b"},
+    {"type":"text","origin":{"x":1090,"y":708},"size":28,"color":"#e6002b","spans":[{"text":"Always full!","bold":true}]}
+  ]
+}

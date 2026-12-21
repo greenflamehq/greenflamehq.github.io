@@ -11,6 +11,7 @@
     <link rel="preload" href="jost-bold.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="downloads.js" defer></script>
+    <script src="slideshow.js" defer></script>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="greenflame">
     <meta property="og:title" content="greenflame &mdash; screenshot &amp; annotation tool for Windows">
@@ -74,10 +75,36 @@
                         <p class="download-note">Windows 11 · x64 · Free &amp; open source</p>
                     </div>
                 </div>
-                <figure class="composition">
-                    <a class="screenshot-link" href="screenshot.html" aria-label="Enlarge the annotated screenshot"><img src="assets/brutalist-scene-annotated.png" width="827" height="1023" fetchpriority="high" alt="A charcoal building sketch reviewed in greenflame, with arrows, freehand marks, dimensions, and notes suggesting a circular opening, shorter cantilever, and recessed entry. The capture border and annotation toolbar are visible."></a>
-                    <figcaption><span>fig. 01 / a draft, made clearer</span><span><a href="screenshot.html">view full size</a> <span aria-hidden="true">↗</span></span></figcaption>
-                </figure>
+                <section class="composition" id="usecases" aria-roledescription="carousel" aria-label="ways to use greenflame">
+                    <div class="slides" tabindex="0" role="group" aria-label="Annotated screenshots">
+                        <figure class="slide" aria-roledescription="slide" aria-label="1 of 5">
+                            <a href="screenshot.html#webapp" aria-label="Enlarge: request a change"><img src="assets/usecases/webapp.png" width="1520" height="1800" fetchpriority="high" alt="An online plant shop marked up in red with change requests: halve the banner height, line up the prices, and make the add to basket button easier to see."></a>
+                            <figcaption><span>fig. 01 / request a change</span><span><a href="screenshot.html#webapp">view full size</a> <span aria-hidden="true">↗</span></span></figcaption>
+                        </figure>
+                        <figure class="slide" aria-roledescription="slide" aria-label="2 of 5">
+                            <a href="screenshot.html#document" aria-label="Enlarge: review a draft"><img src="assets/usecases/document.png" width="1520" height="1800" loading="lazy" alt="A proposal document under review: one sentence struck out, the strongest point highlighted in yellow, a wrong total circled with the correct sum, and a vague date queried."></a>
+                            <figcaption><span>fig. 02 / review a draft</span><span><a href="screenshot.html#document">view full size</a> <span aria-hidden="true">↗</span></span></figcaption>
+                        </figure>
+                        <figure class="slide" aria-roledescription="slide" aria-label="3 of 5">
+                            <a href="screenshot.html#poster" aria-label="Enlarge: give design feedback"><img src="assets/usecases/poster.png" width="1520" height="1800" loading="lazy" alt="A jazz concert poster with yellow review notes: the title is too close to the edge, Saturday is misspelled, the details are too dark to read, and the record-shaped sun is a hit."></a>
+                            <figcaption><span>fig. 03 / give design feedback</span><span><a href="screenshot.html#poster">view full size</a> <span aria-hidden="true">↗</span></span></figcaption>
+                        </figure>
+                        <figure class="slide" aria-roledescription="slide" aria-label="4 of 5">
+                            <a href="screenshot.html#email" aria-label="Enlarge: explain what to look for"><img src="assets/usecases/email.png" width="1520" height="1800" loading="lazy" alt="A fake parcel delivery email with three numbered warning signs: a look-alike sender address, false urgency, and a link that goes somewhere else."></a>
+                            <figcaption><span>fig. 04 / explain what to look for</span><span><a href="screenshot.html#email">view full size</a> <span aria-hidden="true">↗</span></span></figcaption>
+                        </figure>
+                        <figure class="slide" aria-roledescription="slide" aria-label="5 of 5">
+                            <a href="screenshot.html#map" aria-label="Enlarge: show the way"><img src="assets/usecases/map.png" width="1520" height="1800" loading="lazy" alt="A town map with a blue route in three numbered steps: take the south exit, cross the footbridge, and meet at the café at 7. The car park is crossed out as always full."></a>
+                            <figcaption><span>fig. 05 / show the way</span><span><a href="screenshot.html#map">view full size</a> <span aria-hidden="true">↗</span></span></figcaption>
+                        </figure>
+                    </div>
+                    <div class="slide-controls" hidden>
+                        <button type="button" data-step="-1" aria-label="Previous slide">←</button>
+                        <div class="slide-picker"><button type="button" data-slide="0" aria-label="Slide 1: request a change">01</button><button type="button" data-slide="1" aria-label="Slide 2: review a draft">02</button><button type="button" data-slide="2" aria-label="Slide 3: give design feedback">03</button><button type="button" data-slide="3" aria-label="Slide 4: explain what to look for">04</button><button type="button" data-slide="4" aria-label="Slide 5: show the way">05</button></div>
+                        <button type="button" data-step="1" aria-label="Next slide">→</button>
+                        <button type="button" class="slide-play">pause</button>
+                    </div>
+                </section>
             </section>
             <div class="principles" aria-label="Product principles"><span>capture with intention</span><span aria-hidden="true">●</span><span>annotate with clarity</span><span aria-hidden="true">■</span><span>share without friction</span><span aria-hidden="true">↗</span></div>
             <section class="tools" id="tools" aria-labelledby="tools-heading">

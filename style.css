@@ -57,8 +57,23 @@ h1 { font-size: clamp(48px, 6.3vw, 90px); font-weight: 700; line-height: 1; lett
 .download-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 12px; font-size: 18px; font-weight: 700; }
 .release-version { font-size: 12px; font-weight: 400; }
 .download-options { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-.composition { margin: 0; border-left: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.composition { min-width: 0; border-left: 1px solid var(--ink); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .composition img { width: 100%; height: auto; display: block; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.slides:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide > a { display: block; }
+.slide > a:focus-visible { outline-offset: -5px; outline-color: var(--ink); }
+.slideshow-ready .slides { scrollbar-width: none; }
+.slide-controls { display: flex; border-top: 1px solid var(--rule); }
+.slide-controls[hidden] { display: none; }
+.slide-controls button { min-width: 44px; height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.slide-controls button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.slide-controls button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.slide-controls button[data-step] { font-size: 20px; }
+.slide-picker { display: flex; }
+.slide-picker button[aria-current="true"] { background: var(--green); font-weight: 700; }
+.slide-controls .slide-play { min-width: 68px; margin-left: auto; padding-right: 23px; text-align: right; }
 .green-fill { fill: var(--green); }
 .ink-fill { fill: var(--ink); }
 .paper-fill { fill: var(--paper); }
@@ -138,6 +153,8 @@ footer nav { font-size: 12px; gap: 20px; }
     .composition { border-left: 0; border-top: 1px solid var(--ink); }
     figcaption { padding: 14px 20px; }
     figcaption span:last-child { display: inline; }
+    .slide-controls button { min-width: 40px; padding: 0 8px; }
+    .slide-controls .slide-play { padding-right: 20px; }
     .principles { padding: 17px 20px; gap: 12px; font-size: 11px; }
     .principles span:nth-child(even) { display: none; }
     .tools { display: block; padding: 42px 22px; }
