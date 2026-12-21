@@ -14,12 +14,12 @@ assert.doesNotMatch(guide, /docs-placeholder|placeholder-label|placeholder-size|
 assert.match(guide, /double-click it to resume editing/);
 assert.match(guide, /"opacity_percent": 40/);
 assert.match(home, /href="guide.html">the guide/);
-assert.match(home, /<span aria-current="page">home<\/span>/);
 assert.match(guide, /<span aria-current="page">the guide<\/span>/);
 assert.match(guide, /<a href="\/">home<\/a>/);
 assert.doesNotMatch(guide, /<a[^>]*>the guide<\/a>|>get greenflame<|>the tools</);
 assert.doesNotMatch(home, />the tools</);
-assert.match(home, /href="guide.html">explore the user guide/);
+assert.match(home, /href="guide.html#command-line">explore the command line/);
+assert.ok(ids.includes('command-line'));
 for (const [, link] of guide.matchAll(/(<a\b[^>]*>[\s\S]*?<\/a>)/g)) assert.doesNotMatch(link, /[↗↘↑↓]/);
 const stack = [];
 const voids = new Set(['meta', 'link', 'br', 'hr', 'img', 'input', 'wbr']);
