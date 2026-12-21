@@ -1,0 +1,18 @@
+{
+  "coordinate_space": "local",
+  "font": {
+    "family": "Arial"
+  },
+  "annotations": [
+    {"type":"text","origin":{"x":1130,"y":236},"size":28,"color":"#ffe600","spans":[{"text":"Too close\nto the edge","bold":true}]},
+    {"type":"arrow","start":{"x":1120,"y":270},"end":{"x":1050,"y":244},"size":8,"color":"#ffe600"},
+    {"type":"text","origin":{"x":1130,"y":790},"size":28,"color":"#ffe600","spans":[{"text":"Love the\nrecord sun!","bold":true}]},
+    {"type":"arrow","start":{"x":1120,"y":846},"end":{"x":830,"y":906},"size":8,"color":"#ffe600"},
+    {"type":"text","origin":{"x":140,"y":1300},"size":26,"color":"#ffe600","spans":[{"text":"Typo: SATURDAY","bold":true}]},
+    {"type":"ellipse","center":{"x":402,"y":1459},"width":62,"height":82,"size":6,"color":"#ffe600"},
+    {"type":"arrow","start":{"x":360,"y":1346},"end":{"x":390,"y":1406},"size":8,"color":"#ffe600"},
+    {"type":"rectangle","left":300,"top":1510,"width":586,"height":62,"size":6,"color":"#ffe600"},
+    {"type":"text","origin":{"x":1130,"y":1496},"size":28,"color":"#ffe600","spans":[{"text":"Too dark\nto read","bold":true}]},
+    {"type":"arrow","start":{"x":1120,"y":1538},"end":{"x":902,"y":1538},"size":8,"color":"#ffe600"}
+  ]
+}

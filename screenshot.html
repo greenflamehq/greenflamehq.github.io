@@ -4,16 +4,37 @@
     <meta charset="utf-8">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Screenshot detail — greenflame</title>
+    <title>Screenshots in detail — greenflame</title>
     <style>
         body { margin: 0; padding: 20px; background: #eeecdf; color: #1b1d16; font-family: sans-serif; }
         a { color: inherit; }
         p { margin: 0 0 20px; }
-        img { display: block; margin: 0 auto; }
+        figure { max-width: 1520px; margin: 0 auto 48px; scroll-margin-top: 12px; }
+        figcaption { margin-bottom: 10px; }
+        img { display: block; max-width: 100%; height: auto; }
     </style>
 </head>
 <body>
-    <p><a href="./">back to home</a> · Scroll or pinch to inspect the full-size screenshot.</p>
-    <img src="assets/brutalist-scene-annotated.png" width="827" height="1023" alt="An architectural sketch annotated in greenflame: keep the stepped profile, try a round opening, shorten the cantilever, check clear height, and recess the entry.">
+    <p><a href="./">back to home</a> · Scroll or pinch to inspect the full-size screenshots. The apps, people, and places shown are fictional.</p>
+    <figure id="webapp">
+        <figcaption>fig. 01 / request a change</figcaption>
+        <img src="assets/usecases/webapp.png" width="1520" height="1800" alt="An online plant shop marked up in red with change requests: halve the banner height, line up the prices, and make the add to basket button easier to see.">
+    </figure>
+    <figure id="document">
+        <figcaption>fig. 02 / review a draft</figcaption>
+        <img src="assets/usecases/document.png" width="1520" height="1800" loading="lazy" alt="A proposal document under review: one sentence struck out, the strongest point highlighted in yellow, a wrong total circled with the correct sum, and a vague date queried.">
+    </figure>
+    <figure id="poster">
+        <figcaption>fig. 03 / give design feedback</figcaption>
+        <img src="assets/usecases/poster.png" width="1520" height="1800" loading="lazy" alt="A jazz concert poster with yellow review notes: the title is too close to the edge, Saturday is misspelled, the details are too dark to read, and the record-shaped sun is a hit.">
+    </figure>
+    <figure id="email">
+        <figcaption>fig. 04 / explain what to look for</figcaption>
+        <img src="assets/usecases/email.png" width="1520" height="1800" loading="lazy" alt="A fake parcel delivery email with three numbered warning signs: a look-alike sender address, false urgency, and a link that goes somewhere else.">
+    </figure>
+    <figure id="map">
+        <figcaption>fig. 05 / show the way</figcaption>
+        <img src="assets/usecases/map.png" width="1520" height="1800" loading="lazy" alt="A town map with a blue route in three numbered steps: take the south exit, cross the footbridge, and meet at the café at 7. The car park is crossed out as always full.">
+    </figure>
 </body>
 </html>

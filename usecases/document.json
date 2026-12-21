@@ -1,0 +1,21 @@
+{
+  "coordinate_space": "local",
+  "font": {
+    "family": "Arial"
+  },
+  "annotations": [
+    {"type":"line","start":{"x":160,"y":606},"end":{"x":1006,"y":606},"size":6,"color":"#e6002b"},
+    {"type":"line","start":{"x":160,"y":655},"end":{"x":536,"y":655},"size":6,"color":"#e6002b"},
+    {"type":"text","origin":{"x":1060,"y":580},"size":28,"color":"#e6002b","spans":[{"text":"Cut this","bold":true}]},
+    {"type":"highlighter","start":{"x":690,"y":859},"end":{"x":1006,"y":859},"size":42,"color":"#ffe600","opacity_percent":45},
+    {"type":"highlighter","start":{"x":172,"y":907},"end":{"x":822,"y":907},"size":42,"color":"#ffe600","opacity_percent":45},
+    {"type":"text","origin":{"x":1060,"y":846},"size":28,"color":"#0a4dff","spans":[{"text":"Strongest\npoint. Open\nwith this.","bold":true}]},
+    {"type":"arrow","start":{"x":1180,"y":836},"end":{"x":1020,"y":712},"size":8,"color":"#0a4dff"},
+    {"type":"ellipse","center":{"x":960,"y":1388},"width":176,"height":84,"size":6,"color":"#e6002b"},
+    {"type":"text","origin":{"x":1130,"y":1352},"size":28,"color":"#e6002b","spans":[{"text":"Adds up\nto $3,390","bold":true}]},
+    {"type":"arrow","start":{"x":1120,"y":1388},"end":{"x":1060,"y":1388},"size":8,"color":"#e6002b"},
+    {"type":"brush","points":[{"x":846,"y":1580},{"x":866,"y":1588},{"x":886,"y":1580},{"x":906,"y":1588},{"x":926,"y":1580},{"x":946,"y":1588},{"x":960,"y":1582}],"size":6,"color":"#0a4dff"},
+    {"type":"brush","points":[{"x":166,"y":1630},{"x":186,"y":1638},{"x":206,"y":1630},{"x":226,"y":1638},{"x":246,"y":1632}],"size":6,"color":"#0a4dff"},
+    {"type":"text","origin":{"x":1060,"y":1536},"size":28,"color":"#0a4dff","spans":[{"text":"Which\nmonth?","bold":true}]}
+  ]
+}
