@@ -13,8 +13,9 @@
         if (!installer?.browser_download_url.startsWith(prefix) || !portable?.browser_download_url.startsWith(prefix)) {
             throw new Error('Release download assets are unavailable');
         }
-        document.getElementById('installer-download').href = installer.browser_download_url;
-        document.getElementById('portable-download').href = portable.browser_download_url;
+        for (const [kind, asset] of Object.entries({ installer, portable })) {
+            for (const link of document.querySelectorAll(`[data-download="${kind}"]`)) link.href = asset.browser_download_url;
+        }
         for (const id of ['release-version', 'bottom-release-version']) {
             document.getElementById(id).textContent = `${release.tag_name}${release.prerelease ? ' · pre-release' : ''}`;
         }

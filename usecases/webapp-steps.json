@@ -1,0 +1,15 @@
+{
+  "coordinate_space": "local",
+  "font": {
+    "family": "Arial"
+  },
+  "annotations": [
+    {"type":"line","start":{"x":537,"y":1281},"end":{"x":615,"y":1281},"size":6,"color":"#e6002b"},
+    {"type":"line","start":{"x":1011,"y":1238},"end":{"x":1089,"y":1238},"size":6,"color":"#e6002b"},
+    {"type":"text","origin":{"x":548,"y":1372},"size":28,"color":"#e6002b","spans":[{"text":"Line these up","bold":true}]},
+    {"type":"arrow","start":{"x":590,"y":1368},"end":{"x":578,"y":1298},"size":8,"color":"#e6002b"},
+    {"type":"rectangle","left":1240,"top":1162,"width":226,"height":94,"size":6,"color":"#e6002b"},
+    {"type":"text","origin":{"x":1010,"y":1330},"size":28,"color":"#e6002b","spans":[{"text":"Make the button\neasier to see","bold":true}]},
+    {"type":"arrow","start":{"x":1340,"y":1326},"end":{"x":1350,"y":1268},"size":8,"color":"#e6002b"}
+  ]
+}

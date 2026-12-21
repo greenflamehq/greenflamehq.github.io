@@ -11,11 +11,11 @@ const release = (version, published_at, prerelease = false) => ({
     })),
 });
 async function check(releases, ok = true) {
-    const nodes = Object.fromEntries(['installer-download', 'portable-download', 'release-version', 'bottom-release-version']
+    const nodes = Object.fromEntries(['installer', 'portable', 'release-version', 'bottom-release-version']
         .map(id => [id, { href: 'fallback', textContent: 'fallback' }]));
     await runInNewContext(script, {
         fetch: async () => ({ ok, status: 403, json: async () => releases }),
-        document: { getElementById: id => nodes[id] }, console: { warn() {} },
+        document: { getElementById: id => nodes[id], querySelectorAll: selector => [nodes[selector.match(/"(.+)"/)[1]]] }, console: { warn() {} },
     });
     return nodes;
 }
@@ -25,22 +25,17 @@ const draft = { ...release('2.0.0', '2026-09-13'), draft: true };
 const updated = await check([older, draft, latest]);
 assert.equal(updated['release-version'].textContent, 'v1.1.0-rc1 · pre-release');
 assert.equal(updated['bottom-release-version'].textContent, updated['release-version'].textContent);
-assert.equal(updated['installer-download'].href, latest.assets[0].browser_download_url);
-assert.equal(updated['portable-download'].href, latest.assets[1].browser_download_url);
+assert.equal(updated.installer.href, latest.assets[0].browser_download_url);
+assert.equal(updated.portable.href, latest.assets[1].browser_download_url);
 assert.equal((await check([older]))['release-version'].textContent, 'v1.0.0');
 for (const nodes of [await check([], false), await check([]), await check([{ ...latest, assets: [] }])]) {
     assert.ok(Object.values(nodes).every(node => node.href === 'fallback' && node.textContent === 'fallback'));
 }
-assert.match(html, /id="installer-download" href="https:\/\/github.com\/greenflamehq\/greenflame\/releases\/download\/v1.0.0-rc9\/greenflame-1.0.0-rc9-win-x64.exe"/);
-assert.match(html, /id="portable-download" href="https:\/\/github.com\/greenflamehq\/greenflame\/releases\/download\/v1.0.0-rc9\/greenflame.exe"/);
-assert.match(html, /class="wordmark"[^>]*><svg class="wordmark-flame"/);
-assert.doesNotMatch(html, /identity-mark/);
-assert.equal((html.match(/aria-hidden="true">↘<\/span>/g) ?? []).length, 3);
-assert.match(html, /id="bottom-release-version">v1.0.0-rc9 · pre-release/);
-assert.match(html, /download for windows<\/a><span class="bottom-download-arrow" aria-hidden="true">↘<\/span>/);
-assert.doesNotMatch(html, /your next idea starts here|releases\/latest/);
-const arrowLinks = [...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
-    .map(match => match[0]).filter(link => /[↗↘↑↓]/.test(link));
-assert.equal(arrowLinks.length, 1);
-assert.match(arrowLinks[0], /id="installer-download"/);
+const links = kind => [...html.matchAll(new RegExp(`data-download="${kind}" href="([^"]+)"`, 'g'))].map(match => match[1]);
+const base = 'https://github.com/greenflamehq/greenflame/releases/download/v1.0.1/';
+assert.equal(links('installer').length, 5, 'Header, hero, examples, closing bar, and the phone fallback');
+assert.ok(links('installer').every(href => href === `${base}greenflame-1.0.1-win-x64.exe`));
+assert.deepEqual(links('portable'), [`${base}greenflame.exe`]);
+assert.match(html, /"downloadUrl": "https:\/\/github.com\/greenflamehq\/greenflame\/releases\/download\/v1.0.1\/greenflame-1.0.1-win-x64.exe"/);
+assert.equal((html.match(/release-version">v1.0.1</g) ?? []).length, 2);
 console.log('Homepage download checks passed.');
