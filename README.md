@@ -19,11 +19,9 @@ published GitHub release (including pre-releases). The verified links in HTML
 remain available without JavaScript or if the API fails; refresh that fallback
 when updating the site. Run `node downloads.test.mjs` to check this behavior.
 
-The homepage headline is drawn as a greenflame capture, and `home.js` lets visitors
-resize it with a mouse. Any app interface shown on the site must match the app: colors
-come from its `ui_palette.h`, edge highlights from `selection_handles`, and toolbar
-placement from `toolbar_placement`. Without JavaScript the headline is a still picture.
-On phones, `home.js` swaps the downloads for a button that shares the link.
+The homepage headline is drawn as a greenflame capture. Any app interface shown on the
+site must match the app: colors come from its `ui_palette.h` and toolbar placement from
+`toolbar_placement`. On phones, `home.js` swaps the downloads for a button that shares the link.
 
 The homepage examples are five fictional screens annotated by a real greenflame build.
 `usecases/scenes.mjs` holds the screens and `usecases/<name>.json` the annotations. To

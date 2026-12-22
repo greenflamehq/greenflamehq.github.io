@@ -64,33 +64,18 @@ button.get .get-arrow svg { transform: none; }
 /* Hero. --u is one pixel of the 1440px design, scaled so the download button stays on the first screen. */
 .hero { --u: min(calc(100vw / 1440), max(calc(100svh / 830), .6px), 1px); position: relative; min-height: calc(824 * var(--u)); overflow: hidden; background: var(--ink); color: var(--paper); }
 .kicker { position: absolute; z-index: 1; top: calc(26 * var(--u)); left: var(--pad); font-size: max(16px, calc(22 * var(--u))); line-height: 1.2; }
-.stage { position: absolute; top: 0; left: var(--pad); width: calc(1312 * var(--u)); height: calc(648 * var(--u)); touch-action: pan-y; }
+.stage { position: absolute; top: 0; left: var(--pad); width: calc(1312 * var(--u)); height: calc(648 * var(--u)); user-select: none; -webkit-user-select: none; }
 .headline { position: absolute; inset: 0; color: var(--dim); font-weight: 700; font-size: calc(269 * var(--u)); letter-spacing: -.06em; line-height: .92; white-space: nowrap; }
 .row { position: absolute; left: calc(-8 * var(--u)); }
 .row-1 { top: calc(62 * var(--u)); }
 .row-2 { top: calc(309 * var(--u)); }
 .point { position: absolute; left: calc(609 * var(--u)); top: calc(321 * var(--u)); width: calc(693 * var(--u)); height: calc(272 * var(--u)); background: var(--green); color: var(--ink); }
 .point > span { position: absolute; left: calc(21 * var(--u)); top: calc(-12 * var(--u)); }
-/* With the script running, the plain headline is the dimmed screen and a bright copy shows through the selection. */
-.live > h1 .point { background: color-mix(in srgb, var(--green) 50%, #000); }
-.bright { color: var(--paper); }
-.live { user-select: none; -webkit-user-select: none; }
 
-/* The app's selection: a 2px green line outside the captured area. Hovered sides and corners thicken to 6px. */
+/* The app's selection: a 2px green line outside the captured area. */
 .selection { position: absolute; left: calc(599 * var(--u)); top: calc(311 * var(--u)); width: calc(713 * var(--u)); height: calc(292 * var(--u)); box-shadow: 0 0 0 max(1.5px, calc(2 * var(--u))) var(--green); pointer-events: none; }
-.hot { position: absolute; display: none; background: var(--green); }
-.hot:first-child { left: calc(100% - 2 * var(--u)); top: calc(16 * var(--u)); bottom: calc(16 * var(--u)); width: calc(6 * var(--u)); }
-@media (hover: none) { .hero .hot:first-child { display: block; } }
-.size { position: absolute; display: none; padding: 0 4px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 400 12px/22px "Segoe UI", sans-serif; letter-spacing: 0; white-space: nowrap; }
-.size-c { left: 50%; top: 50%; transform: translate(-50%, -50%); font: 900 27px/40px "Segoe UI Black", "Segoe UI", sans-serif; }
-.size-w { left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); }
-.size-h { right: calc(100% + 4px); top: 50%; transform: translateY(-50%); }
-.adjusting .size.shown { display: block; }
-.adjusting .toolbar { visibility: hidden; }
 .tool { position: absolute; left: calc(599 * var(--u) + var(--n) * 45 * var(--u)); top: calc(612 * var(--u)); display: grid; place-items: center; width: calc(36 * var(--u)); height: calc(36 * var(--u)); border: max(1px, calc(1.5 * var(--u))) solid var(--ink-soft); border-radius: 50%; background: var(--paper); color: var(--ink-soft); }
 .tool svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
-.tool[data-tip]:hover::after { content: attr(data-tip); position: absolute; z-index: 3; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 0 4px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 400 12px/22px "Segoe UI", sans-serif; white-space: nowrap; }
-.tool[data-tip="Help (Ctrl+H)"]:hover::after { left: auto; right: 0; transform: none; }
 
 .hero-foot { position: relative; display: grid; grid-template-columns: calc(599 * var(--u)) 1fr; padding: calc(612 * var(--u)) var(--pad) calc(36 * var(--u)); pointer-events: none; }
 .hero-foot > * { pointer-events: auto; }
@@ -144,8 +129,7 @@ button.get .get-arrow svg { transform: none; }
 .shot:has(.cut) > img { filter: brightness(.5); }
 .cut img { position: absolute; left: calc(-532 * var(--u)); top: calc(-1062 * var(--u)); width: calc(1520 * var(--u)); max-width: none; }
 .shot .selection { left: calc(22 * var(--u)); top: calc(422 * var(--u)); width: calc(942 * var(--u)); height: calc(390 * var(--u)); }
-.shot .hot { display: block; left: calc(100% - 1px); width: 4px; top: 8px; bottom: 8px; }
-.shot .size { display: block; font-size: 15px; line-height: 22px; }
+.size { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0 4px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 900 15px/22px "Segoe UI Black", "Segoe UI", sans-serif; white-space: nowrap; }
 .shot .tool { left: calc(22 * var(--u) + (var(--n) + 2) * 45 * var(--u)); top: calc(821 * var(--u)); border-width: 1px; }
 .key { position: absolute; left: 6.7%; bottom: 6.7%; padding: 14px 22px 18px 20px; border: 3px solid var(--ink); background: var(--green); color: var(--ink); font: 700 clamp(34px, 3.6vw, 52px)/.92 Jost, sans-serif; letter-spacing: -.04em; }
 .steps h3::before { counter-increment: step; content: counter(step); position: absolute; left: -58px; top: -4px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: var(--ink); font-size: 24px; letter-spacing: 0; }
@@ -221,7 +205,6 @@ footer nav a:hover { text-decoration: underline; }
     .point { left: calc(6 * var(--p)); top: calc(394 * var(--p)); width: calc(338 * var(--p)); height: calc(128 * var(--p)); }
     .point > span { left: calc(6 * var(--p)); top: calc(3 * var(--p)); }
     .hero .selection { left: 0; top: calc(388 * var(--p)); width: calc(350 * var(--p)); height: calc(140 * var(--p)); }
-    .hero .hot:first-child { width: 5px; left: calc(100% - 1px); top: 13px; bottom: 13px; }
     .hero .tool { left: calc(var(--n) * 45 * var(--u)); top: calc(535 * var(--p)); }
     .hero-foot { display: block; padding-top: calc(572 * var(--p)); padding-bottom: 36px; }
     .hero-foot .get, .uses > .get { display: flex; width: 100%; font-size: 23px; }
