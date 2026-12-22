@@ -5,11 +5,14 @@ published with GitHub Pages at <https://getgreenflame.com>.
 
 The homepage is `index.html` with `home.css` and `home.js`. The user guide lives in
 `guide.html` and shares `style.css` with the 404 page; `guide.css` contains the
-reference-page layout. It adapts the former guide without
-its unfinished screenshot placeholders. Check behavior against the application's
-README and annotation schema when updating it. Run `node guide.test.mjs` and
-preview the contents navigation, tables, and code examples at desktop and phone
-widths before publishing. The guide needs no JavaScript.
+reference-page layout. All three pages share the header in `header.css`; its markup is
+repeated in each page, and `node downloads.test.mjs` checks that the copies match.
+
+The guide adapts the former guide without its unfinished screenshot placeholders. Check
+behavior against the application's README and annotation schema when updating it. Run
+`node guide.test.mjs` and preview the contents navigation, tables, and code examples at
+desktop and phone widths before publishing. The guide needs JavaScript only to refresh
+the header's download link.
 
 Edit the files, then push to `main` to publish an update.
 No build step is required. `greenflame.png` is the existing application logo.

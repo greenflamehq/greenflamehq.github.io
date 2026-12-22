@@ -17,7 +17,8 @@
             for (const link of document.querySelectorAll(`[data-download="${kind}"]`)) link.href = asset.browser_download_url;
         }
         for (const id of ['release-version', 'bottom-release-version']) {
-            document.getElementById(id).textContent = `${release.tag_name}${release.prerelease ? ' · pre-release' : ''}`;
+            const label = document.getElementById(id);
+            if (label) label.textContent = `${release.tag_name}${release.prerelease ? ' · pre-release' : ''}`;
         }
     } catch (error) {
         // The verified HTML downloads remain usable offline or when GitHub rate-limits requests.

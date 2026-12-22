@@ -19,60 +19,39 @@
     --rule: #c0c0b2;
     font-family: Jost, "Century Gothic", sans-serif;
     color: var(--ink);
-    background: #dcdacf;
+    background: var(--paper);
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 24px; }
-body { margin: 0; padding: 28px; }
+body { margin: 0; }
 ::selection { background: var(--green); color: var(--ink); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
-.skip { position: absolute; z-index: 5; top: 0; left: 28px; padding: 12px 20px; background: var(--ink); color: var(--paper); transform: translateY(-120%); }
-.skip:focus { transform: translateY(0); }
-.sheet { max-width: 1440px; margin: auto; background: var(--paper); border: 1px solid var(--ink); }
-.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 36px; border-bottom: 1px solid var(--ink); font-size: 13px; }
-.identity { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.wordmark-flame { flex: none; width: .5em; height: .8em; fill: var(--green); }
+.sheet { max-width: 1440px; margin: auto; }
 nav { display: flex; gap: 30px; }
 nav a { display: inline-block; padding-block: 4px; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav [aria-current="page"] { padding-block: 4px; font-weight: 700; }
-.nameplate { display: flex; align-items: flex-end; justify-content: space-between; padding: 22px 34px 31px; border-bottom: 1px solid var(--ink); gap: 20px; }
-.wordmark { display: inline-flex; align-items: center; gap: .12em; font-size: clamp(64px, 11.5vw, 166px); font-weight: 700; letter-spacing: -.085em; line-height: .93; text-decoration: none; white-space: nowrap; }
-.brand-dot { color: var(--green); }
-.edition { font-size: 12px; line-height: 1.5; text-align: right; flex-shrink: 0; padding-bottom: 6px; }
 .eyebrow { margin: 0 0 30px; font-size: 12px; letter-spacing: .075em; }
 h1 { font-size: clamp(48px, 6.3vw, 90px); font-weight: 700; line-height: 1; letter-spacing: -.05em; margin: 0 0 28px; }
 .highlight { background: linear-gradient(transparent 69%, var(--green) 69%, var(--green) 93%, transparent 93%); }
 .text-link { font-size: 16px; }
 kbd { font: inherit; border: 1px solid #73766a; padding: 0 6px 2px; white-space: nowrap; }
-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px 36px; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px var(--gutter); }
 .footer-brand { font-size: 30px; font-weight: 700; letter-spacing: -.06em; text-decoration: none; }
 .footer-brand span { color: var(--green); }
 footer > span { font-size: 11px; line-height: 1.7; }
 footer nav { font-size: 12px; gap: 20px; }
 .back-top { font-size: 12px; white-space: nowrap; }
-@media (min-width: 1500px) { body { padding-block: 40px; } }
 @media (max-width: 1000px) {
-    body { padding: 18px; }
-    .masthead, .nameplate { padding-inline: 24px; }
-    .identity { font-size: 11px; }
     nav { gap: 18px; }
-    .edition { display: none; }
-    .wordmark { font-size: 14vw; }
     .eyebrow { margin-bottom: 24px; }
-    footer { padding-inline: 26px; flex-wrap: wrap; }
+    footer { flex-wrap: wrap; }
 }
 @media (max-width: 650px) {
-    body { padding: 10px; }
-    .masthead { padding: 16px 18px; flex-wrap: wrap; gap: 14px; }
-    .masthead nav { width: 100%; justify-content: space-between; font-size: 12px; }
-    .identity { font-size: 11px; }
-    .nameplate { padding: 20px 16px 25px; }
-    .wordmark { font-size: 14vw; }
     h1 { font-size: clamp(48px, 11.5vw, 72px); }
-    footer { padding: 25px 22px; gap: 22px; }
+    footer { padding-block: 25px; gap: 22px; }
     footer > span { margin-left: auto; text-align: right; }
     footer nav { gap: 18px; font-size: 11px; }
     .back-top { margin-left: auto; }

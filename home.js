@@ -3,7 +3,7 @@
     const phone = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     if (!phone) return;
     for (const element of document.querySelectorAll('.for-phone, [data-send]')) element.hidden = false;
-    for (const element of document.querySelectorAll('.for-pc, .hero-get .get:not([data-send]), .get-bar:not([data-send]), .get-nav')) element.hidden = true;
+    for (const element of document.querySelectorAll('.for-pc, .hero-get .get:not([data-send]), .get-bar:not([data-send])')) element.hidden = true;
     const url = 'https://getgreenflame.com/';
     for (const button of document.querySelectorAll('[data-send]')) {
         button.addEventListener('click', async () => {

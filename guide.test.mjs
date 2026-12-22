@@ -13,9 +13,9 @@ for (const [, href] of guide.matchAll(/\bhref="([^"]+)"/g)) {
 assert.doesNotMatch(guide, /docs-placeholder|placeholder-label|placeholder-size|cannot be re-edited|No installer|github.com\/joce\//);
 assert.match(guide, /double-click it to resume editing/);
 assert.match(guide, /"opacity_percent": 40/);
-assert.match(home, /href="guide.html">the guide/);
-assert.match(guide, /<span aria-current="page">the guide<\/span>/);
-assert.match(guide, /<a href="\/">home<\/a>/);
+assert.match(home, /<a class="top-link" href="guide.html">the guide<\/a>/);
+assert.match(guide, /<span class="top-link" aria-current="page">the guide<\/span>/);
+assert.match(guide, /<a class="brand" href="\/"/);
 assert.doesNotMatch(guide, /<a[^>]*>the guide<\/a>|>get greenflame<|>the tools</);
 assert.doesNotMatch(home, />the tools</);
 assert.match(home, /href="guide.html#command-line">explore the command line/);
