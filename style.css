@@ -12,48 +12,92 @@
 }
 :root {
     color-scheme: light;
-    /* Approved brand green. */
+    /* Approved brand green, used surgically. */
     --green: #77ca00;
+    --green-deep: #3d6900;
+    --green-tint: rgba(119, 202, 0, .12);
+    /* Studio Daylight palette. */
+    --bg: #fafaf7;
+    --surface: #f2f1eb;
+    --card: #ffffff;
+    --line: #e6e5dc;
+    --line-strong: #d4d3c8;
     --paper: #eeecdf;
     --ink: #1a1b17;
-    --rule: #c0c0b2;
-    font-family: Jost, "Century Gothic", sans-serif;
+    --ink-muted: #56584f;
+    --ink-subtle: #6f7166;
+    --rule: #e6e5dc;
+    --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+    font-family: Jost, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
     color: var(--ink);
-    background: var(--paper);
+    background: var(--bg);
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 24px; }
-body { margin: 0; }
+html { scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
 ::selection { background: var(--green); color: var(--ink); }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
-.sheet { max-width: 1440px; margin: auto; }
-nav { display: flex; gap: 30px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sheet { max-width: 1280px; margin: auto; }
+nav { display: flex; gap: 26px; }
 nav a { display: inline-block; padding-block: 4px; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 nav [aria-current="page"] { padding-block: 4px; font-weight: 700; }
-.eyebrow { margin: 0 0 30px; font-size: 12px; letter-spacing: .075em; }
-h1 { font-size: clamp(48px, 6.3vw, 90px); font-weight: 700; line-height: 1; letter-spacing: -.05em; margin: 0 0 28px; }
-.highlight { background: linear-gradient(transparent 69%, var(--green) 69%, var(--green) 93%, transparent 93%); }
-.text-link { font-size: 16px; }
-kbd { font: inherit; border: 1px solid #73766a; padding: 0 6px 2px; white-space: nowrap; }
-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px var(--gutter); }
-.footer-brand { font-size: 30px; font-weight: 700; letter-spacing: -.06em; text-decoration: none; }
+.eyebrow {
+    margin: 0 0 14px;
+    font: 700 12px/1.2 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+}
+h1 {
+    font-size: clamp(38px, 4.8vw, 58px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    margin: 0 0 18px;
+}
+.highlight {
+    background: linear-gradient(transparent 82%, color-mix(in srgb, var(--green) 48%, transparent) 82%, color-mix(in srgb, var(--green) 48%, transparent) 93%, transparent 93%);
+    padding-inline: 2px;
+}
+.text-link { font-size: 16px; font-weight: 700; }
+kbd {
+    display: inline-block;
+    font: 700 13px/1.2 var(--mono);
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 1px 6px 2px;
+    white-space: nowrap;
+}
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px var(--gutter);
+    border-top: 1px solid var(--line);
+    color: var(--ink-muted);
+}
+.footer-brand { font-size: 22px; font-weight: 700; letter-spacing: -.04em; color: var(--ink); text-decoration: none; }
 .footer-brand span { color: var(--green); }
-footer > span { font-size: 11px; line-height: 1.7; }
-footer nav { font-size: 12px; gap: 20px; }
-.back-top { font-size: 12px; white-space: nowrap; }
+footer > span { font-size: 13.5px; line-height: 1.6; }
+footer nav { font-size: 14px; gap: 22px; }
+footer nav a:hover { color: var(--ink); }
+.back-top { font-size: 13.5px; white-space: nowrap; }
 @media (max-width: 1000px) {
     nav { gap: 18px; }
-    .eyebrow { margin-bottom: 24px; }
     footer { flex-wrap: wrap; }
 }
 @media (max-width: 650px) {
-    h1 { font-size: clamp(48px, 11.5vw, 72px); }
-    footer { padding-block: 25px; gap: 22px; }
+    h1 { font-size: clamp(34px, 9.5vw, 48px); }
+    footer { padding-block: 26px; gap: 18px; }
     footer > span { margin-left: auto; text-align: right; }
-    footer nav { gap: 18px; font-size: 11px; }
+    footer nav { gap: 16px; font-size: 13.5px; }
     .back-top { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

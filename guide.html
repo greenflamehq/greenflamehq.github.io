@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Capture, annotate, save, and automate with greenflame. A practical guide and complete shortcut, command-line, and settings reference.">
-    <meta name="theme-color" content="#1a1b17">
+    <meta name="theme-color" content="#fafaf7">
     <title>greenflame user guide &mdash; shortcuts, annotations &amp; CLI</title>
     <link rel="icon" href="/favicon.ico?v=77ca00" type="image/x-icon" sizes="16x16 32x32 48x48">
     <link rel="canonical" href="https://getgreenflame.com/guide.html">
@@ -31,8 +31,8 @@
 <body class="guide-page">
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-        <a class="brand" href="/" aria-label="greenflame home"><svg class="flame" width="21" height="34" viewBox="319 122 578 930" aria-hidden="true"><path d="M648 122C747 212 796 311 794 426C794 516 767 568 746 621C724 676 737 691 758 721C800 685 826 638 826 585C876 646 897 706 897 770C897 932 767 1052 609 1052C449 1052 319 931 319 775C319 640 410 552 504 461C614 357 684 239 648 122Z"/></svg><span>greenflame</span></a>
-        <nav aria-label="Main navigation"><span class="top-link" aria-current="page">the guide</span><a class="top-link top-source" href="https://github.com/greenflamehq/greenflame">the source</a><a class="top-get" data-download="installer" href="https://github.com/greenflamehq/greenflame/releases/download/v1.0.1/greenflame-1.0.1-win-x64.exe"><span>download</span><span class="top-arrow"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5L11.5 8.5" stroke="currentColor" stroke-width="2"/><polygon points="16.9,3.1 8.2,5.9 14.1,11.8"/></svg></span></a></nav>
+        <a class="brand" href="/" aria-label="greenflame home"><svg class="flame" width="16" height="24" viewBox="319 122 578 930" aria-hidden="true"><path d="M648 122C747 212 796 311 794 426C794 516 767 568 746 621C724 676 737 691 758 721C800 685 826 638 826 585C876 646 897 706 897 770C897 932 767 1052 609 1052C449 1052 319 931 319 775C319 640 410 552 504 461C614 357 684 239 648 122Z"/></svg><span>greenflame</span></a>
+        <nav aria-label="Main navigation"><span class="top-link" aria-current="page">the guide</span><a class="top-link top-source" href="https://github.com/greenflamehq/greenflame">the source</a><a class="top-get" data-download="installer" href="https://github.com/greenflamehq/greenflame/releases/download/v2.0.0/greenflame-2.0.0-win-x64.exe"><span>download</span><span class="top-arrow"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9.2M6.2 8.8 10 12.6l3.8-3.8M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav>
     </header>
     <div class="sheet">
         <div class="guide-intro"><p class="eyebrow">the field guide / windows</p><h1>make your<br><span class="highlight">point.</span></h1><p>From your first screenshot to your next script.<br>Capture, annotate, and put it to work.</p></div>
@@ -47,11 +47,12 @@
       <a href="#capture">how capture works</a>
       <a href="#selection-modes" class="sub">selection modes</a>
       <a href="#adjusting-selection" class="sub">adjusting the selection</a>
-      <a href="#annotation-manipulation" class="sub">moving annotations</a>
+      <a href="#annotation-manipulation" class="sub">moving &amp; editing</a>
 
       <p class="sidebar-group-label">annotation tools</p>
       <a href="#annotation-tools">tool overview</a>
-      <a href="#tool-options" class="sub">color, size &amp; cursors</a>
+      <a href="#line-arrow-tool" class="sub">line, arrow &amp; splines</a>
+      <a href="#tool-options" class="sub">property pill, color &amp; size</a>
       <a href="#text-tool" class="sub">text</a>
       <a href="#bubble-tool" class="sub">bubble</a>
       <a href="#highlighter-tool" class="sub">highlighter</a>
@@ -139,62 +140,86 @@
         <li>Press <strong>Ctrl+P</strong> or use the toolbar button to <strong>pin</strong> the current selection as a floating reference window.</li>
       </ul>
 
-      <h3 id="annotation-manipulation">moving annotations</h3>
+      <h3 id="annotation-manipulation">moving &amp; editing annotations</h3>
 
-      <p>With no annotation tool active, you can manipulate existing annotations:</p>
+      <p>With no annotation tool active, you can move, reshape, and edit existing annotations in place:</p>
 
       <ul>
-        <li><strong>Click and drag an annotation</strong> to select it, then drag inside its bounding box to move it.</li>
+        <li><strong>Click an annotation</strong> to select it, then drag inside its bounding box to move it.</li>
+        <li><strong>Edit in place:</strong> Selecting a single committed Brush, Highlighter, Line/Arrow, Rectangle, Ellipse, Obfuscate, or Text annotation opens a slim <strong>property pill</strong> above its marquee. Change its color, size, arrowheads, fill style, blur/pixelate mode, opacity, or font right on the canvas. Selection edits are <strong>strictly scoped</strong> to that annotation and never overwrite your creation defaults. Consecutive scroll or <strong>Ctrl+= / Ctrl+&minus;</strong> ticks coalesce into a single Undo step.</li>
         <li><strong>Ctrl+click</strong> an annotation to add or remove it from the current multi-selection.</li>
         <li><strong>Ctrl+drag</strong> a marquee to add every touched annotation to the selection.</li>
         <li>When <strong>multiple annotations</strong> are selected, drag inside the group bounding box to move them all.</li>
-        <li>A selected <strong>line or arrow</strong> shows draggable endpoint handles for reshaping.</li>
+        <li>A selected <strong>line or arrow</strong> shows draggable endpoint handles, outward clickable <strong>arrowhead cap badges</strong>, and curved spline bend handles when bent.</li>
         <li>A selected <strong>rectangle, ellipse, or obfuscate</strong> (exactly one) shows corner and side resize handles.</li>
+        <li>Committed <strong>Bubble</strong> annotations can be moved and deleted, but cannot be style-edited after placement.</li>
       </ul>
 
       <h2 id="annotation-tools">annotation tools</h2>
 
-      <p>greenflame has 11 tools. Press a hotkey or click the toolbar to toggle a tool on. Pressing the same hotkey again deactivates it and returns to selection mode.</p>
+      <p>greenflame organizes its markup tools into <strong>8 unified toolbar slots</strong> with inline expanding rails for Line / Arrow, Rectangle, and Ellipse. Press a hotkey or click the toolbar to toggle a tool on. Pressing the same hotkey again deactivates it and returns to selection mode.</p>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Reference table; scroll horizontally on small screens">
         <table>
           <thead><tr><th>Hotkey</th><th>Tool</th><th>Description</th></tr></thead>
           <tbody>
             <tr><td><code>B</code></td><td>Brush</td><td>Freehand drawing with configurable smoothing</td></tr>
-            <tr><td><code>H</code></td><td>Highlighter</td><td>Semi-transparent freehand stroke with auto-straighten</td></tr>
-            <tr><td><code>L</code></td><td>Line</td><td>Straight line between two points</td></tr>
-            <tr><td><code>A</code></td><td>Arrow</td><td>Straight arrow between two points</td></tr>
-            <tr><td><code>R</code></td><td>Rectangle</td><td>Outlined rectangle</td></tr>
-            <tr><td><code>Shift+R</code></td><td>Filled Rectangle</td><td>Solid-filled rectangle</td></tr>
-            <tr><td><code>E</code></td><td>Ellipse</td><td>Outlined ellipse</td></tr>
-            <tr><td><code>Shift+E</code></td><td>Filled Ellipse</td><td>Solid-filled ellipse</td></tr>
+            <tr><td><code>H</code></td><td>Highlighter</td><td>Semi-transparent stroke with opacity presets and auto-straighten</td></tr>
+            <tr><td><code>L</code></td><td>Line (plain)</td><td>Unified Line / Arrow tool in plain line mode (no arrowheads)</td></tr>
+            <tr><td><code>A</code></td><td>End arrow</td><td>Unified Line / Arrow tool with an arrowhead at the end</td></tr>
+            <tr><td><code>Shift+A</code></td><td>Both arrows</td><td>Unified Line / Arrow tool with arrowheads on both ends</td></tr>
+            <tr><td><code>Shift+L</code></td><td>Cycle line / arrow</td><td>Cycles arrowhead modes: None &rarr; End &rarr; Start &rarr; Both</td></tr>
+            <tr><td><code>R</code> / <code>Shift+R</code></td><td>Rectangle</td><td>Outlined (<code>R</code>) or solid-filled (<code>Shift+R</code>) rectangle</td></tr>
+            <tr><td><code>E</code> / <code>Shift+E</code></td><td>Ellipse</td><td>Outlined (<code>E</code>) or solid-filled (<code>Shift+E</code>) ellipse</td></tr>
             <tr><td><code>O</code></td><td>Obfuscate</td><td>Blur or pixelate a rectangular area</td></tr>
-            <tr><td><code>T</code></td><td>Text</td><td>Rich text with formatting, fonts, and spell check</td></tr>
+            <tr><td><code>T</code></td><td>Text</td><td>Rich text with live formatting, system fonts, and spell check</td></tr>
             <tr><td><code>N</code></td><td>Bubble</td><td>Auto-numbered circle for step-by-step callouts</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 id="tool-options">color, size &amp; cursor previews</h3>
+      <p><strong>Inline toolbar rails:</strong> Clicking the unified <strong>Line / Arrow</strong> button expands inline into four grouped presets (plain line, end arrow, start arrow, both arrows). Clicking <strong>Rectangle</strong> or <strong>Ellipse</strong> expands inline into Outlined and Filled presets. Each remembers its last-used variant across sessions; click the active preset again to disarm and collapse the rail.</p>
 
-      <p><strong>Color:</strong> With any tool other than Obfuscate active, <strong>right-click</strong> anywhere (or press <strong>Tab</strong>) to open the <strong>color selection wheel</strong>. Left-click a segment or press Enter to select it. Scroll the mouse wheel or press &uarr;/&darr; to navigate segments without the mouse. Press Escape to dismiss without changing. For Text and Bubble, the wheel has a central hub that switches between 8 color slots and 4 font choices; pressing Tab while the wheel is open cycles between color and font views.</p>
+      <h3 id="line-arrow-tool">line, arrow &amp; curved splines</h3>
 
-      <p><strong>Size:</strong> With any sized tool active (Brush, Highlighter, Line, Arrow, Rectangle, Ellipse, Bubble, Obfuscate, or Text), use <strong>mouse-wheel up/down</strong> or <strong>Ctrl+= / Ctrl+&minus;</strong> to change that tool's size step (1&ndash;50). Each tool remembers its own independent size setting. For Obfuscate, the size controls <code>block_size</code>: <code>1</code> = blur mode, <code>2..50</code> = block pixelation.</p>
+      <p>Every straight line or arrow can be bent into a smooth <strong>natural cubic spline</strong> after placement:</p>
+
+      <ul>
+        <li><strong>Insert bend points (Magnetic Rail):</strong> Select a line or arrow and hold <strong>Alt</strong> while hovering over the stroke to preview a magnetic <code>+</code> dot. <strong>Alt+drag</strong> or <strong>double-click</strong> along the curve to insert an interior bend point.</li>
+        <li><strong>Reshape curves:</strong> Drag any circular bend handle to reshape the spline; arrowheads automatically align with the curve tangent.</li>
+        <li><strong>Remove bend points:</strong> <strong>Right-click</strong>, <strong>Alt+click</strong>, or <strong>double-click</strong> an interior bend handle to remove it.</li>
+        <li><strong>Toggle arrowheads directly:</strong> Selected lines and splines display clickable outward arrowhead cap badges at both ends so you can add or remove either arrowhead without guessing which end is start or end.</li>
+      </ul>
+
+      <h3 id="tool-options">property pill, color, fonts &amp; size</h3>
+
+      <p><strong>Unified property pill:</strong> One compact Paper &amp; Ink pill handles both creation defaults and post-placement edits. When a tool is armed, the pill docks outside the capture border on the dimmed margin and updates your persisted defaults. When a single editable annotation is selected, the pill floats above its marquee (left-anchored so controls stay steady when modes change, flipping below near edges or the toolbar, auto-docking on narrow crops under 280&nbsp;px, and hiding while dragging).</p>
+
+      <p><strong>Color wheel &amp; swatch strip:</strong> Whenever a non-Obfuscate tool is armed, a single editable non-Obfuscate annotation is selected, or a live text draft is open, you have two ways to pick colors:</p>
+      <ul>
+        <li><strong>Radial color wheel (Right-click or Tab):</strong> Opens centered on the cursor for fast radial selection. Standard tools show a 9-slot color ring (8 configured presets plus a persisted custom slot at 6 o'clock) with dual curved outer tabs for the <strong>Color Picker</strong> and <strong>Eyedropper</strong>. Highlighter shows its 6 configured palette slots (opacity presets live directly on the property pill). Navigate with the pointer, arrow keys, or mouse wheel with live preview, confirm with a click or <strong>Enter</strong>, and dismiss with <strong>Escape</strong> or <strong>Tab</strong>.</li>
+        <li><strong>Compact swatch strip (click the pill's color dot):</strong> Opens a single-row swatch strip aligned to the pill with the same slots plus Color Picker and Eyedropper buttons (<code>1</code>&ndash;<code>9</code>, arrow keys, mouse wheel, <strong>Enter</strong> to confirm, <strong>Escape</strong> to revert).</li>
+        <li><strong>Color Picker &amp; Eyedropper:</strong> The in-overlay Direct2D Color Picker offers an SV/Hue canvas, editable <code>#RRGGBB</code> hex, and switchable <strong>RGB</strong> / <strong>HSL</strong> fields (<strong>Ctrl+V</strong> pastes <code>#rrggbb</code>, <code>rgb(...)</code>, or <code>hsl(...)</code>). The <strong>Eyedropper</strong> samples any pixel from the undimmed screen with an 8&times; magnifier loupe (<strong>Escape</strong> or right-click cancels).</li>
+      </ul>
+
+      <p><strong>Font combo box:</strong> Inside the Text pill (and creation-mode Bubble pill), click the font selector to open a classic font dropdown away from your text. It lists the 4 pinned <code>tools.font.*</code> defaults above a divider, followed by every installed Windows font sorted A&ndash;Z with type-to-filter, scrolling, and live preview.</p>
+
+      <p><strong>Size:</strong> With an annotation tool armed, a single size-editable annotation selected, or a live text draft open, use <strong>mouse-wheel up/down</strong>, <strong>Ctrl+= / Ctrl+&minus;</strong>, or the pill's <strong>&minus; / +</strong> stepper to change the size step (1&ndash;50). The current size displays live inside the property pill. Each tool remembers its own independent size default. For Obfuscate, size controls <code>block_size</code>: <code>1</code> = blur mode, <code>2..50</code> = block pixelation.</p>
 
       <p><strong>Cursor previews:</strong> Most tools show a live preview around the cursor to indicate the current stroke size:</p>
       <ul>
         <li><strong>Brush</strong> and <strong>Bubble</strong>: anti-aliased circular preview.</li>
-        <li><strong>Highlighter</strong>, <strong>Line</strong>, <strong>Rectangle</strong>, <strong>Ellipse</strong>, and <strong>Obfuscate</strong>: anti-aliased axis-aligned square preview.</li>
-        <li><strong>Arrow</strong>: square preview aligned to the current arrow direction.</li>
+        <li><strong>Highlighter</strong>, <strong>Line (plain)</strong>, <strong>Rectangle</strong>, <strong>Ellipse</strong>, and <strong>Obfuscate</strong>: anti-aliased axis-aligned square preview.</li>
+        <li><strong>Line (arrow modes)</strong>: anti-aliased miniature arrow preview showing the active arrowhead configuration (end, start, or both).</li>
         <li><strong>Text</strong>: the letter "A" in the current font and size, beside the cursor.</li>
         <li><strong>Filled Rectangle</strong> and <strong>Filled Ellipse</strong>: no cursor preview.</li>
       </ul>
 
       <h3 id="text-tool">text</h3>
 
-      <p>With the Text tool active and no draft open, <strong>left-click inside the selection</strong> to start a text annotation. Right-click or press Tab to open the color/font wheel. Use mouse-wheel or Ctrl+=/Ctrl+&minus; to change the text size step (1&ndash;50, mapped to 5&ndash;288 pt).</p>
+      <p>With the Text tool active and no draft open, <strong>left-click inside the selection</strong> to start a text annotation. Use the docked creation pill (color dot, font combo box, and size stepper), right-click / Tab (color wheel), or mouse-wheel / Ctrl+=/Ctrl+&minus; to adjust defaults (size step 1&ndash;50 maps to 5&ndash;288&nbsp;pt).</p>
 
-      <p>Clicking outside a draft commits it if it contains text, or discards it if empty. Committed text annotations can be selected, moved, and deleted, and re-edited. With no annotation tool active, select exactly one text annotation and double-click it to resume editing.</p>
+      <p>While typing a new draft or re-editing existing text, the Text pill stays pinned overhead with live <strong>B I U S</strong> toggles alongside color, font family, and point-size controls. Clicking outside a draft commits it if it contains text, or discards it if empty. Committed text annotations can be selected, moved, deleted, styled via the pill, and re-edited. With no annotation tool active, select exactly one text annotation and double-click it to resume editing.</p>
 
       <p><strong>Spell check:</strong> Live squiggles appear under misspelled words during editing. Configure one or more BCP-47 language tags in <code>tools.text.spell_check_languages</code> (e.g. <code>["en-US", "fr-CA"]</code>). When multiple languages are configured, a word is only flagged if all checkers agree it is misspelled. Squiggles never appear in saved images.</p>
 
@@ -218,11 +243,11 @@
 
       <h3 id="bubble-tool">bubble</h3>
 
-      <p>Left-click inside the selection to place a numbered circle. The number auto-increments with each placement and decrements on undo. Right-click opens a style wheel; the central hub switches between 8 color slots and 4 font choices. The number color (black or white) is chosen automatically for best contrast against the fill.</p>
+      <p>Left-click inside the selection to place a numbered circle. The number auto-increments with each placement and decrements on undo. Use the docked creation pill (color swatch strip and font combo box) or right-click / Tab (color wheel) to style bubbles before placement. The number color (black or white) is chosen automatically for best contrast against the fill. Committed bubbles can be moved and deleted, but cannot be style-edited after placement.</p>
 
       <h3 id="highlighter-tool">highlighter</h3>
 
-      <p>Draw a semi-transparent stroke to emphasize content. While drawing, holding the mouse still for 800&nbsp;ms snaps the stroke to a straight bar from the start point to the cursor. After snapping, the bar tracks the mouse until you release. The snap is one-way and cannot revert to freehand.</p>
+      <p>Draw a semi-transparent stroke to emphasize content. Pick opacity presets (<code>25%</code>, <code>33%</code>, <code>50%</code>, <code>66%</code>, <code>75%</code>) directly from the property pill, and pick colors from the pill swatch strip or 6-slot radial color wheel. While drawing, holding the mouse still for 800&nbsp;ms snaps the stroke to a straight bar from the start point to the cursor. After snapping, the bar tracks the mouse until you release. The snap is one-way and cannot revert to freehand.</p>
 
       <p>The wait time is configurable via <code>tools.highlighter.pause_straighten_ms</code>. Setting it to <code>0</code> makes every stroke start as a straight bar immediately.</p>
 
@@ -462,14 +487,14 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
 
       <h3 id="cli-ann-types">annotation types</h3>
 
-      <p>11 annotation types are available, matching the GUI tools:</p>
+      <p>11 JSON annotation types are available, covering all 8 GUI tools plus explicit arrow and filled variants:</p>
 
       <div class="table-wrap" tabindex="0" role="region" aria-label="Reference table; scroll horizontally on small screens">
         <table>
           <thead><tr><th>Type</th><th>Required fields</th><th>Optional fields</th></tr></thead>
           <tbody>
-            <tr><td><code>line</code></td><td><code>start</code>, <code>end</code></td><td><code>size</code>, <code>color</code></td></tr>
-            <tr><td><code>arrow</code></td><td><code>start</code>, <code>end</code></td><td><code>size</code>, <code>color</code></td></tr>
+            <tr><td><code>line</code></td><td><code>start</code>, <code>end</code></td><td><code>control_points</code>, <code>arrow_start</code>, <code>arrow_end</code>, <code>size</code>, <code>color</code></td></tr>
+            <tr><td><code>arrow</code></td><td><code>start</code>, <code>end</code></td><td><code>control_points</code>, <code>size</code>, <code>color</code></td></tr>
             <tr><td><code>rectangle</code></td><td><code>left</code>, <code>top</code>, <code>width</code>, <code>height</code></td><td><code>size</code>, <code>color</code></td></tr>
             <tr><td><code>filled_rectangle</code></td><td><code>left</code>, <code>top</code>, <code>width</code>, <code>height</code></td><td><code>color</code></td></tr>
             <tr><td><code>ellipse</code></td><td><code>center</code>, <code>width</code>, <code>height</code></td><td><code>size</code>, <code>color</code></td></tr>
@@ -483,14 +508,17 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
         </table>
       </div>
 
-      <h4>lines and arrows</h4>
+      <h4>lines, arrows &amp; curved splines</h4>
 
-      <p>Both use <code>start</code> and <code>end</code> as <code>{"x": int, "y": int}</code> points, plus an optional <code>size</code> for stroke width.</p>
+      <p>Both <code>line</code> and <code>arrow</code> use <code>start</code> and <code>end</code> as <code>{"x": int, "y": int}</code> points, optional <code>control_points</code> (an array of interior points defining a smooth natural cubic spline), and optional <code>size</code> for stroke width. On <code>line</code>, optional <code>arrow_start</code> and <code>arrow_end</code> booleans control arrowheads on either end; <code>"type": "arrow"</code> remains supported as an alias for an end-arrow line.</p>
 
       <pre><code>{
-  "type": "arrow",
+  "type": "line",
   "start": { "x": 50, "y": 30 },
+  "control_points": [{ "x": 160, "y": 40 }],
   "end": { "x": 250, "y": 150 },
+  "arrow_start": false,
+  "arrow_end": true,
   "size": 4,
   "color": "#ff3b30"
 }</code></pre>
@@ -772,15 +800,18 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
           <tbody>
             <tr><td><code>B</code></td><td>Toggle Brush</td></tr>
             <tr><td><code>H</code></td><td>Toggle Highlighter</td></tr>
-            <tr><td><code>L</code></td><td>Toggle Line</td></tr>
-            <tr><td><code>A</code></td><td>Toggle Arrow</td></tr>
-            <tr><td><code>R / Shift+R</code></td><td>Toggle Rectangle / Filled Rectangle</td></tr>
-            <tr><td><code>E / Shift+E</code></td><td>Toggle Ellipse / Filled Ellipse</td></tr>
+            <tr><td><code>L</code></td><td>Toggle Line (plain)</td></tr>
+            <tr><td><code>A</code> / <code>Shift+A</code></td><td>Toggle End arrow / Both arrows</td></tr>
+            <tr><td><code>Shift+L</code></td><td>Cycle Line / Arrow arrowhead modes</td></tr>
+            <tr><td><code>R</code> / <code>Shift+R</code></td><td>Toggle Rectangle / Filled Rectangle</td></tr>
+            <tr><td><code>E</code> / <code>Shift+E</code></td><td>Toggle Ellipse / Filled Ellipse</td></tr>
             <tr><td><code>O</code></td><td>Toggle Obfuscate</td></tr>
             <tr><td><code>T</code></td><td>Toggle Text</td></tr>
             <tr><td><code>N</code></td><td>Toggle Bubble</td></tr>
-            <tr><td><code>Tab</code></td><td>Open color / font wheel for the active tool</td></tr>
-            <tr><td><code>Ctrl+= / Ctrl+&minus;</code></td><td>Increase / decrease active tool size</td></tr>
+            <tr><td><code>Tab</code> / Right-click</td><td>Open radial color wheel for active tool or selected annotation</td></tr>
+            <tr><td><code>Ctrl+= / Ctrl+&minus;</code></td><td>Increase / decrease active tool or selected annotation size</td></tr>
+            <tr><td><code>Alt+drag</code> / double-click curve</td><td>Insert a spline bend point on a selected line or arrow</td></tr>
+            <tr><td>Right-click / <code>Alt+click</code> / double-click bend</td><td>Remove a spline bend point</td></tr>
           </tbody>
         </table>
       </div>
@@ -870,10 +901,12 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
             <tr><td><code>ui.show_balloons</code></td><td><code>true</code></td><td>Show tray toast notifications after copy/save actions.</td></tr>
             <tr><td><code>ui.show_selection_size_side_labels</code></td><td><code>true</code></td><td>Show selection-size labels outside the selection (width on top/bottom, height on left/right).</td></tr>
             <tr><td><code>ui.show_selection_size_center_label</code></td><td><code>true</code></td><td>Show centered <code>W &times; H</code> size label inside the selection.</td></tr>
-            <tr><td><code>ui.tool_size_overlay_duration_ms</code></td><td><code>800</code></td><td>How long the centered tool-size overlay stays visible after a size change. <code>0</code> disables it.</td></tr>
+            <tr><td><code>ui.overlay_window_per_monitor</code></td><td><code>true</code></td><td>Show the capture overlay as one window per monitor for faster drawing across multiple monitors or GPUs. <code>false</code> uses a single desktop-wide window.</td></tr>
           </tbody>
         </table>
       </div>
+
+      <p>Legacy configs containing <code>ui.tool_size_overlay_duration_ms</code> are accepted silently on load and omitted on save; size readouts now live directly in the property pill.</p>
 
       <h3 id="config-tools">tool settings (<code>tools.*</code>)</h3>
 
@@ -883,28 +916,34 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
           <tbody>
             <tr><td><code>tools.brush.size</code></td><td><code>2</code></td><td>Brush tool size step (1&ndash;50).</td></tr>
             <tr><td><code>tools.brush.smoothing_mode</code></td><td><code>smooth</code></td><td>Freehand brush smoothing. Accepted values: <code>off</code>, <code>smooth</code>.</td></tr>
-            <tr><td><code>tools.line.size</code></td><td><code>2</code></td><td>Line tool size step (1&ndash;50).</td></tr>
-            <tr><td><code>tools.arrow.size</code></td><td><code>2</code></td><td>Arrow tool size step (1&ndash;50).</td></tr>
+            <tr><td><code>tools.line.size</code></td><td><code>2</code></td><td>Unified Line / Arrow tool size step (1&ndash;50). Legacy <code>tools.arrow.size</code> is read as a fallback when omitted.</td></tr>
+            <tr><td><code>tools.line.arrow_start</code></td><td><code>false</code></td><td>Last-used start-endpoint arrowhead state for the Line / Arrow tool.</td></tr>
+            <tr><td><code>tools.line.arrow_end</code></td><td><code>true</code></td><td>Last-used end-endpoint arrowhead state for the Line / Arrow tool.</td></tr>
             <tr><td><code>tools.rect.size</code></td><td><code>2</code></td><td>Rectangle tool size step (1&ndash;50).</td></tr>
+            <tr><td><code>tools.rect.filled</code></td><td><code>false</code></td><td>Last-used filled vs. outlined state for the Rectangle inline rail.</td></tr>
             <tr><td><code>tools.ellipse.size</code></td><td><code>2</code></td><td>Ellipse tool size step (1&ndash;50).</td></tr>
-            <tr><td><code>tools.colors</code></td><td><code>{}</code></td><td>Annotation color wheel slots (indices 0&ndash;7). Object with slot-index keys, e.g. <code>{"4": "#ff00ff"}</code>.</td></tr>
-            <tr><td><code>tools.current_color</code></td><td><code>0</code></td><td>Active annotation color slot index (0&ndash;7).</td></tr>
-            <tr><td><code>tools.font.sans</code></td><td><code>Arial</code></td><td>Font family for the <code>sans</code> slot (shared by Text and Bubble).</td></tr>
-            <tr><td><code>tools.font.serif</code></td><td><code>Times New Roman</code></td><td>Font family for the <code>serif</code> slot.</td></tr>
-            <tr><td><code>tools.font.mono</code></td><td><code>Courier New</code></td><td>Font family for the <code>mono</code> slot.</td></tr>
-            <tr><td><code>tools.font.art</code></td><td><code>Comic Sans MS</code></td><td>Font family for the <code>art</code> slot.</td></tr>
+            <tr><td><code>tools.ellipse.filled</code></td><td><code>false</code></td><td>Last-used filled vs. outlined state for the Ellipse inline rail.</td></tr>
+            <tr><td><code>tools.colors</code></td><td><code>{}</code></td><td>Annotation color wheel and swatch strip preset slots (indices 0&ndash;7). Object with slot-index keys, e.g. <code>{"4": "#ff00ff"}</code>.</td></tr>
+            <tr><td><code>tools.custom_color</code></td><td><code>#ff8000</code></td><td>Persisted custom color shown at the 6 o'clock wheel slot and in the swatch strip.</td></tr>
+            <tr><td><code>tools.current_color</code></td><td><code>0</code></td><td>Active annotation color slot: preset index <code>0..7</code> or <code>"custom"</code>.</td></tr>
+            <tr><td><code>tools.font.sans</code></td><td><code>Arial</code></td><td>Pinned default font family for the <code>sans</code> slot (listed at the top of the font combo box).</td></tr>
+            <tr><td><code>tools.font.serif</code></td><td><code>Times New Roman</code></td><td>Pinned default font family for the <code>serif</code> slot.</td></tr>
+            <tr><td><code>tools.font.mono</code></td><td><code>Courier New</code></td><td>Pinned default font family for the <code>mono</code> slot.</td></tr>
+            <tr><td><code>tools.font.art</code></td><td><code>Comic Sans MS</code></td><td>Pinned default font family for the <code>art</code> slot.</td></tr>
             <tr><td><code>tools.highlighter.size</code></td><td><code>10</code></td><td>Highlighter size step (1&ndash;50).</td></tr>
-            <tr><td><code>tools.highlighter.colors</code></td><td><code>{}</code></td><td>Highlighter color wheel slots (indices 0&ndash;5).</td></tr>
+            <tr><td><code>tools.highlighter.colors</code></td><td><code>{}</code></td><td>Highlighter color wheel and swatch strip slots (indices 0&ndash;5).</td></tr>
             <tr><td><code>tools.highlighter.current_color</code></td><td><code>0</code></td><td>Active highlighter color slot index (0&ndash;5).</td></tr>
             <tr><td><code>tools.highlighter.opacity_percent</code></td><td><code>33</code></td><td>Highlighter opacity for preview and output (0&ndash;100).</td></tr>
             <tr><td><code>tools.highlighter.smoothing_mode</code></td><td><code>smooth</code></td><td>Freehand highlighter smoothing. <code>off</code> or <code>smooth</code>. Straightened bars bypass this.</td></tr>
             <tr><td><code>tools.highlighter.pause_straighten_ms</code></td><td><code>800</code></td><td>Milliseconds of stillness before a stroke snaps to a straight bar. <code>0</code> = always straight.</td></tr>
             <tr><td><code>tools.highlighter.pause_straighten_deadzone_px</code></td><td><code>0</code></td><td>Pixel threshold before the pause timer resets. <code>0</code> = any movement resets.</td></tr>
             <tr><td><code>tools.text.size</code></td><td><code>10</code></td><td>Text tool size step (1&ndash;50, mapped to 5&ndash;288 pt).</td></tr>
-            <tr><td><code>tools.text.current_font</code></td><td><code>sans</code></td><td>Active font slot for Text. Values: <code>sans</code>, <code>serif</code>, <code>mono</code>, <code>art</code>.</td></tr>
+            <tr><td><code>tools.text.current_font</code></td><td><code>sans</code></td><td>Active pinned font slot for Text when <code>tools.text.font_family</code> is empty.</td></tr>
+            <tr><td><code>tools.text.font_family</code></td><td><code>""</code></td><td>Explicit system font family name for Text (overrides <code>current_font</code> when non-empty).</td></tr>
             <tr><td><code>tools.text.spell_check_languages</code></td><td><code>[]</code></td><td>BCP-47 tags for spell-check (e.g. <code>["en-US"]</code>). Empty = disabled.</td></tr>
             <tr><td><code>tools.bubble.size</code></td><td><code>10</code></td><td>Bubble size step (1&ndash;50).</td></tr>
-            <tr><td><code>tools.bubble.current_font</code></td><td><code>sans</code></td><td>Active font slot for Bubble. Values: <code>sans</code>, <code>serif</code>, <code>mono</code>, <code>art</code>.</td></tr>
+            <tr><td><code>tools.bubble.current_font</code></td><td><code>sans</code></td><td>Active pinned font slot for Bubble when <code>tools.bubble.font_family</code> is empty.</td></tr>
+            <tr><td><code>tools.bubble.font_family</code></td><td><code>""</code></td><td>Explicit system font family name for Bubble (overrides <code>current_font</code> when non-empty).</td></tr>
             <tr><td><code>tools.obfuscate.block_size</code></td><td><code>10</code></td><td>Obfuscate block size (1&ndash;50). <code>1</code> = blur; <code>2..50</code> = block pixelation.</td></tr>
             <tr><td><code>tools.obfuscate.risk_acknowledged</code></td><td><code>false</code></td><td>Must be <code>true</code> for CLI obfuscate usage.</td></tr>
           </tbody>
@@ -959,7 +998,7 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
   },
   "ui": {
     "show_balloons": true,
-    "tool_size_overlay_duration_ms": 800
+    "overlay_window_per_monitor": true
   },
   "tools": {
     "font": {
@@ -969,8 +1008,10 @@ greenflame.exe --input screenshot.png --output annotated.png --annotate annotati
       "art": "Comic Sans MS"
     },
     "colors": { "4": "#ff00ff" },
+    "custom_color": "#ff8000",
     "current_color": 0,
     "brush": { "size": 2, "smoothing_mode": "smooth" },
+    "line": { "size": 2, "arrow_start": false, "arrow_end": true },
     "highlighter": {
       "opacity_percent": 33,
       "pause_straighten_ms": 800

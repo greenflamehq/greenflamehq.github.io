@@ -32,12 +32,13 @@ for (const nodes of [await check([], false), await check([]), await check([{ ...
     assert.ok(Object.values(nodes).every(node => node.href === 'fallback' && node.textContent === 'fallback'));
 }
 const links = kind => [...html.matchAll(new RegExp(`data-download="${kind}" href="([^"]+)"`, 'g'))].map(match => match[1]);
-const base = 'https://github.com/greenflamehq/greenflame/releases/download/v1.0.1/';
-assert.equal(links('installer').length, 5, 'Header, hero, examples, closing bar, and the phone fallback');
-assert.ok(links('installer').every(href => href === `${base}greenflame-1.0.1-win-x64.exe`));
-assert.deepEqual(links('portable'), [`${base}greenflame.exe`]);
-assert.match(html, /"downloadUrl": "https:\/\/github.com\/greenflamehq\/greenflame\/releases\/download\/v1.0.1\/greenflame-1.0.1-win-x64.exe"/);
-assert.equal((html.match(/release-version">v1.0.1</g) ?? []).length, 2);
+const base = 'https://github.com/greenflamehq/greenflame/releases/download/v2.0.0/';
+assert.equal(links('installer').length, 4, 'Header, hero, closing CTA, and the phone fallback');
+assert.ok(links('installer').every(href => href === `${base}greenflame-2.0.0-win-x64.exe`));
+assert.equal(links('portable').length, 2, 'Hero and closing CTA portable links');
+assert.ok(links('portable').every(href => href === `${base}greenflame.exe`));
+assert.match(html, /"downloadUrl": "https:\/\/github\.com\/greenflamehq\/greenflame\/releases\/download\/v2\.0\.0\/greenflame-2\.0\.0-win-x64\.exe"/);
+assert.equal((html.match(/release-version">v2\.0\.0</g) ?? []).length, 2);
 // Every page shares one header, apart from the current-page mark and how it links to the guide.
 const header = file => readFileSync(new URL(file, import.meta.url), 'utf8').match(/<header class="top">[\s\S]*?<\/header>/)[0]
     .replace(/<(a|span) class="top-link"[^>]*>the guide<\/\1>/, 'GUIDE');

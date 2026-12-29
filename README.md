@@ -5,14 +5,15 @@ published with GitHub Pages at <https://getgreenflame.com>.
 
 The homepage is `index.html` with `home.css` and `home.js`. The user guide lives in
 `guide.html` and shares `style.css` with the 404 page; `guide.css` contains the
-reference-page layout. All three pages share the header in `header.css`; its markup is
-repeated in each page, and `node downloads.test.mjs` checks that the copies match.
+reference-page layout. All three pages share the daylight header in `header.css`; its
+markup is repeated in each page, and `node downloads.test.mjs` checks that the copies
+match.
 
-The guide adapts the former guide without its unfinished screenshot placeholders. Check
-behavior against the application's README and annotation schema when updating it. Run
-`node guide.test.mjs` and preview the contents navigation, tables, and code examples at
-desktop and phone widths before publishing. The guide needs JavaScript only to refresh
-the header's download link.
+The guide documents greenflame's capture modes, annotation editing, tools, CLI, and
+configuration. Check behavior against the application's README and annotation schema
+when updating it. Run `node guide.test.mjs` and preview the contents navigation,
+tables, and code examples at desktop and phone widths before publishing. The guide
+needs JavaScript only to refresh the header's download link.
 
 Edit the files, then push to `main` to publish an update.
 No build step is required. `greenflame.png` is the existing application logo.
@@ -22,9 +23,12 @@ published GitHub release (including pre-releases). The verified links in HTML
 remain available without JavaScript or if the API fails; refresh that fallback
 when updating the site. Run `node downloads.test.mjs` to check this behavior.
 
-The homepage headline is drawn as a greenflame capture. Any app interface shown on the
-site must match the app: colors come from its `ui_palette.h` and toolbar placement from
-`toolbar_placement`. On phones, `home.js` swaps the downloads for a button that shares the link.
+The homepage places the interactive 5-example slideshow directly beneath the download
+links inside a greenflame capture frame. Any app interface shown on the site must match
+the app: colors come from its `ui_palette.h` and toolbar placement from
+`toolbar_placement` (8 collapsed annotation tools plus cursor, pin, and help). The
+slideshow switches with CSS-only radio buttons; `home.js` progressively adds prev/next
+buttons, arrow-key navigation, and phone link sharing.
 
 The homepage examples are five fictional screens annotated by a real greenflame build.
 `usecases/scenes.mjs` holds the screens and `usecases/<name>.json` the annotations. To

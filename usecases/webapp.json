@@ -4,8 +4,7 @@
     "family": "Arial"
   },
   "annotations": [
-    {"type":"arrow","start":{"x":1140,"y":388},"end":{"x":1140,"y":296},"size":8,"color":"#e6002b"},
-    {"type":"arrow","start":{"x":1140,"y":388},"end":{"x":1140,"y":480},"size":8,"color":"#e6002b"},
+    {"type":"line","start":{"x":1140,"y":296},"end":{"x":1140,"y":480},"arrow_start":true,"arrow_end":true,"size":8,"color":"#e6002b"},
     {"type":"text","origin":{"x":1180,"y":344},"size":28,"color":"#e6002b","spans":[{"text":"Half this\nheight","bold":true}]},
     {"type":"line","start":{"x":62,"y":1238},"end":{"x":140,"y":1238},"size":6,"color":"#e6002b"},
     {"type":"line","start":{"x":537,"y":1281},"end":{"x":615,"y":1281},"size":6,"color":"#e6002b"},

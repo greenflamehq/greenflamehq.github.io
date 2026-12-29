@@ -4,29 +4,64 @@
     <meta charset="utf-8">
     <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Screenshots in detail — greenflame</title>
+    <meta name="theme-color" content="#fafaf7">
+    <title>Screenshots in detail &mdash; greenflame</title>
+    <link rel="icon" href="/favicon.ico?v=77ca00" type="image/x-icon" sizes="16x16 32x32 48x48">
     <style>
-        body { margin: 0; padding: 20px; background: #eeecdf; color: #1b1d16; font-family: sans-serif; }
-        a { color: inherit; }
-        p { margin: 0 0 20px; }
-        figure { max-width: 1520px; margin: 0 auto 48px; scroll-margin-top: 12px; }
-        figcaption { margin-bottom: 10px; }
-        img { display: block; max-width: 100%; height: auto; }
+        @font-face { font-family: Jost; src: url("jost-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+        @font-face { font-family: Jost; src: url("jost-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+        body {
+            margin: 0;
+            padding: 24px clamp(16px, 4vw, 40px) 64px;
+            background: #fafaf7;
+            color: #1a1b17;
+            font: 16px/1.55 Jost, "Segoe UI", sans-serif;
+        }
+        .bar {
+            max-width: 1520px;
+            margin: 0 auto 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e6e5dc;
+            color: #56584f;
+        }
+        .bar a {
+            color: #1a1b17;
+            font-weight: 700;
+            text-underline-offset: 4px;
+        }
+        figure {
+            max-width: 1520px;
+            margin: 0 auto 56px;
+            scroll-margin-top: 20px;
+        }
+        figcaption {
+            margin-bottom: 12px;
+            font: 700 13.5px/1.4 "Cascadia Mono", Consolas, ui-monospace, monospace;
+            color: #56584f;
+        }
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #e6e5dc;
+            box-shadow: 0 12px 32px -14px rgba(26, 27, 23, .14);
+        }
     </style>
 </head>
 <body>
-    <p><a href="./">back to home</a> · Scroll or pinch to inspect the full-size screenshots. The apps, people, and places shown are fictional.</p>
+    <p class="bar"><a href="./">back to home</a> &middot; Scroll or pinch to inspect the full-size screenshots. The apps, people, and places shown are fictional.</p>
     <figure id="webapp">
         <figcaption>fig. 01 / request a change</figcaption>
-        <img src="assets/usecases/webapp.png" width="1520" height="1800" alt="An online plant shop marked up in red with change requests: halve the banner height, line up the prices, and make the add to basket button easier to see.">
+        <img src="assets/usecases/webapp.png" width="1520" height="1800" alt="An online plant shop marked up in red with change requests: halve the banner height with a double-headed arrow, line up the prices, and make the add to basket button easier to see.">
     </figure>
     <figure id="document">
         <figcaption>fig. 02 / review a draft</figcaption>
-        <img src="assets/usecases/document.png" width="1520" height="1800" loading="lazy" alt="A proposal document under review: one sentence struck out, the strongest point highlighted in yellow, a wrong total circled with the correct sum, and a vague date queried.">
+        <img src="assets/usecases/document.png" width="1520" height="1800" loading="lazy" alt="A proposal document under review: one sentence struck out, the strongest point highlighted in yellow with a curved blue arrow moving it to the top, a wrong total circled with the correct sum, and a vague date queried.">
     </figure>
     <figure id="poster">
         <figcaption>fig. 03 / give design feedback</figcaption>
-        <img src="assets/usecases/poster.png" width="1520" height="1800" loading="lazy" alt="A jazz concert poster with yellow review notes: the title is too close to the edge, Saturday is misspelled, the details are too dark to read, and the record-shaped sun is a hit.">
+        <img src="assets/usecases/poster.png" width="1520" height="1800" loading="lazy" alt="A jazz concert poster with yellow review notes: the title is too close to the edge, Saturday is misspelled, the details are too dark to read, and a curved arrow praises the record-shaped sun.">
     </figure>
     <figure id="email">
         <figcaption>fig. 04 / explain what to look for</figcaption>
@@ -34,7 +69,7 @@
     </figure>
     <figure id="map">
         <figcaption>fig. 05 / show the way</figcaption>
-        <img src="assets/usecases/map.png" width="1520" height="1800" loading="lazy" alt="A town map with a blue route in three numbered steps: take the south exit, cross the footbridge, and meet at the café at 7. The car park is crossed out as always full.">
+        <img src="assets/usecases/map.png" width="1520" height="1800" loading="lazy" alt="A town map with a blue route curving smoothly into the destination in three numbered steps: take the south exit, cross the footbridge, and meet at the café at 7. The car park is crossed out as always full.">
     </figure>
 </body>
 </html>
