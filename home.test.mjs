@@ -23,8 +23,8 @@ for (const [, id, src] of examples) {
 }
 assert.equal((home.match(/<input type="radio"[^>]* checked>/g) ?? []).length, 1, 'One example starts open');
 
-// The toolbar must keep the app's 14 buttons, and its gaps before the cursor and help buttons.
+// The v2.0.0 collapsed toolbar has 11 buttons (8 unified tools + gap + cursor, pin + gap + help).
 const slots = [...home.matchAll(/class="tool" style="--n:(\d+)"/g)].map(match => Number(match[1]));
-const expected = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 15];
+const expected = [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 12];
 assert.deepEqual(slots, [...expected, ...expected]);
 console.log('Homepage checks passed.');

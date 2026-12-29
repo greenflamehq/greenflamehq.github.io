@@ -7,7 +7,7 @@
     {"type":"text","origin":{"x":1130,"y":236},"size":28,"color":"#ffe600","spans":[{"text":"Too close\nto the edge","bold":true}]},
     {"type":"arrow","start":{"x":1120,"y":270},"end":{"x":1050,"y":244},"size":8,"color":"#ffe600"},
     {"type":"text","origin":{"x":1130,"y":790},"size":28,"color":"#ffe600","spans":[{"text":"Love the\nrecord sun!","bold":true}]},
-    {"type":"arrow","start":{"x":1120,"y":846},"end":{"x":830,"y":906},"size":8,"color":"#ffe600"},
+    {"type":"arrow","start":{"x":1120,"y":846},"control_points":[{"x":982,"y":844}],"end":{"x":830,"y":906},"size":8,"color":"#ffe600"},
     {"type":"text","origin":{"x":140,"y":1300},"size":26,"color":"#ffe600","spans":[{"text":"Typo: SATURDAY","bold":true}]},
     {"type":"ellipse","center":{"x":402,"y":1459},"width":62,"height":82,"size":6,"color":"#ffe600"},
     {"type":"arrow","start":{"x":360,"y":1346},"end":{"x":390,"y":1406},"size":8,"color":"#ffe600"},
